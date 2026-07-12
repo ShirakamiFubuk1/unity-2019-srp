@@ -20,6 +20,8 @@ public partial class CameraRenderer
     private static ShaderTagId 
         unlitShaderTagId = new ShaderTagId("SRPDefaultUnlit"),
         litShaderTagId = new ShaderTagId("CustomLit");
+    
+    Lighting lighting = new Lighting();
 
     public void Render(ScriptableRenderContext context, Camera camera, 
         bool useDynamicBatching, bool useGPUInstancing) 
@@ -35,6 +37,7 @@ public partial class CameraRenderer
         }
         
         Setup();
+        lighting.Setup(context, cullingResults);
         DrawVisibleGeometry(useDynamicBatching, useGPUInstancing);
         DrawUnsupportedShaders();
         DrawGizmos();
@@ -75,11 +78,11 @@ public partial class CameraRenderer
         };
         var drawingSettings = new DrawingSettings(
                 unlitShaderTagId, sortingSettings
-            )
-        {
+        ){
             enableDynamicBatching = useDynamicBatching,
             enableInstancing = useGPUInstancing
         };
+        drawingSettings.SetShaderPassName(1, litShaderTagId);
         var filiteringSettings = new FilteringSettings(RenderQueueRange.opaque);
         
         context.DrawRenderers(cullingResults, ref drawingSettings, ref filiteringSettings);
