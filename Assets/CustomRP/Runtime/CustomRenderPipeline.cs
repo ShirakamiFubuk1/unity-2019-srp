@@ -4,7 +4,9 @@ using UnityEngine.Rendering;
 
 public class CustomRenderPipeline : RenderPipeline
 {
-    CameraRenderer renderer = new CameraRenderer();    
+    CameraRenderer renderer = new CameraRenderer();
+    
+    bool useDynamicBatching, useGPUInstancing;
     
     protected override void Render(ScriptableRenderContext context, Camera[] cameras)
     {
@@ -22,4 +24,12 @@ public class CustomRenderPipeline : RenderPipeline
     //         renderer.Render(context, cameras[i]);
     //     }
     // }
+    
+    public CustomRenderPipeline (
+        bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher
+    ) {
+        this.useDynamicBatching = useDynamicBatching;
+        this.useGPUInstancing = useGPUInstancing;
+        GraphicsSettings.useScriptableRenderPipelineBatching = useSRPBatcher;
+    }
 }
