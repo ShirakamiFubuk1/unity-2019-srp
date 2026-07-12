@@ -12,17 +12,13 @@ public class CustomRenderPipeline : RenderPipeline
     {
         foreach (Camera camera in cameras)
         {
-            renderer.Render(context, camera);
+            renderer.Render(context, camera, useDynamicBatching, useGPUInstancing);
         }
     }
 
     // Unity 2022
     // protected override void Render(ScriptableRenderContext context, List<Camera> cameras)
     // {
-    //     for (int i = 0; i < cameras.Count; i++)
-    //     {
-    //         renderer.Render(context, cameras[i]);
-    //     }
     // }
     
     public CustomRenderPipeline (
