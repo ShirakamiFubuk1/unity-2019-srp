@@ -11,7 +11,10 @@ public class CustomRenderPipelineAsset : RenderPipelineAsset
     protected override RenderPipeline CreatePipeline () 
     {
         return new CustomRenderPipeline(
-            useDynamicBatching, useGPUInstancing, useSRPBatcher
+            useDynamicBatching, useGPUInstancing, useSRPBatcher, shadows
         );
     }
+    
+    [SerializeField]
+    ShadowSettings shadows = default;
 }
