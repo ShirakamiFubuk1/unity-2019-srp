@@ -8,12 +8,9 @@ struct BRDF
     float3 diffuse;
     float3 specular;
     float roughness;
+    float perceptualRoughness;
+    float fresnel;
 };
-
-float Square(float v)
-{
-    return v * v;
-}
 
 float SpecularStrength(Surface surface, BRDF brdf, Light light)
 {
@@ -48,11 +45,24 @@ BRDF GetBRDF(Surface surface, bool applyAlphaToDiffuse = false)
         brdf.diffuse *= surface.alpha;
     }
     brdf.specular = lerp(MIN_REFLECTIVITY, surface.color, surface.metallic);
-    float perceptualRoughness =
+    brdf.perceptualRoughness =
         PerceptualSmoothnessToPerceptualRoughness(surface.smoothness);
-    brdf.roughness = PerceptualRoughnessToRoughness(perceptualRoughness);
+    brdf.roughness = PerceptualRoughnessToRoughness(brdf.perceptualRoughness);
+    brdf.fresnel = saturate(surface.smoothness + 1.0 - oneMinusReflectivity);
     
     return brdf;
+}
+
+float3 IndirectBRDF (
+    Surface surface, BRDF brdf, float3 diffuse, float3 specular
+) {
+    float fresnelStrength = surface.fresnelStrength *
+        Pow4(1.0 - saturate(dot(surface.normal, surface.viewDirection)));
+	float3 reflection =
+		specular * lerp(brdf.specular, brdf.fresnel, fresnelStrength);
+    reflection /= brdf.roughness * brdf.roughness + 1.0;
+
+    return diffuse * brdf.diffuse + reflection;
 }
 
 #endif
