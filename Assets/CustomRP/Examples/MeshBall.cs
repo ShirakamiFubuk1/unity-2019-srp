@@ -3,7 +3,7 @@ using UnityEngine.Rendering;
 
 public class MeshBall : MonoBehaviour
 {
-	static int baseColorId = 
+	static int  
 		baseColorId = Shader.PropertyToID("_BaseColor"),
 		metallicId = Shader.PropertyToID("_Metallic"),
 		smoothnessId = Shader.PropertyToID("_Smoothness");
@@ -19,12 +19,11 @@ public class MeshBall : MonoBehaviour
 	
 	Matrix4x4[] matrices = new Matrix4x4[1023];
 	Vector4[] baseColors = new Vector4[1023];
-
-	MaterialPropertyBlock block;
-	
 	float[]
 		metallic = new float[1023],
 		smoothness = new float[1023];
+
+	MaterialPropertyBlock block;
 
 	void Awake()
 	{
@@ -63,9 +62,12 @@ public class MeshBall : MonoBehaviour
 					positions[i] = matrices[i].GetColumn(3);
 				}
 				var lightProbes = new SphericalHarmonicsL2[1023];
+				var occlusionProbes = new Vector4[1023];
 				LightProbes.CalculateInterpolatedLightAndOcclusionProbes(
-					positions, lightProbes, null
+					positions, lightProbes, occlusionProbes
 				);
+				block.CopySHCoefficientArraysFrom(lightProbes);
+				block.CopyProbeOcclusionArrayFrom(occlusionProbes);
 			}
 		}
 		Graphics.DrawMeshInstanced(
