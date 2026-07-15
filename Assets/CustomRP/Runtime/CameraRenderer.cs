@@ -85,11 +85,7 @@ public partial class CameraRenderer
         ){
             enableDynamicBatching = useDynamicBatching,
             enableInstancing = useGPUInstancing,
-            perObjectData =
-                PerObjectData.Lightmaps | PerObjectData.ShadowMask |
-                PerObjectData.LightProbe | PerObjectData.OcclusionProbe |
-                PerObjectData.LightProbeProxyVolume |
-                PerObjectData.OcclusionProbeProxyVolume
+            perObjectData = PerObjectData.Lightmaps | PerObjectData.LightProbe
         };
         drawingSettings.SetShaderPassName(1, litShaderTagId);
         var filiteringSettings = new FilteringSettings(RenderQueueRange.opaque);
