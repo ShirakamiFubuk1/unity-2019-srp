@@ -15,11 +15,13 @@ MonoBehaviour:
   useDynamicBatching: 0
   useGPUInstancing: 1
   useSRPBatcher: 1
+  useLightsPerObject: 1
+  postFXSettings: {fileID: 11400000, guid: 2e7ac8db36e67e04098cd2c1ccd20d9e, type: 2}
   shadows:
     maxDistance: 15
     distanceFade: 0.1
     directional:
-      atlasSize: 2048
+      atlasSize: 1024
       filter: 1
       cascadeCount: 4
       cascadeRatio1: 0.1
@@ -27,3 +29,6 @@ MonoBehaviour:
       cascadeRatio3: 0.5
       cascadeFade: 0.1
       cascadeBlend: 2
+    other:
+      atlasSize: 512
+      filter: 0

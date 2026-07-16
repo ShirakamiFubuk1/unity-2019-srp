@@ -10,6 +10,8 @@ public partial class CustomRenderPipeline : RenderPipeline
     
     ShadowSettings shadowSettings;
     
+    PostFXSettings postFXSettings;
+    
     protected override void Render(ScriptableRenderContext context, Camera[] cameras)
     {
         foreach (Camera camera in cameras)
@@ -17,7 +19,7 @@ public partial class CustomRenderPipeline : RenderPipeline
             renderer.Render(
                 context, camera,
                 useDynamicBatching, useGPUInstancing, useLightsPerObject,
-                shadowSettings
+                shadowSettings, postFXSettings
                 );
         }
     }
@@ -28,9 +30,11 @@ public partial class CustomRenderPipeline : RenderPipeline
     // }
     
     public CustomRenderPipeline (
-        bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher, 
-        bool useLightsPerObject, ShadowSettings shadowSettings
+        bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
+        bool useLightsPerObject, ShadowSettings shadowSettings,
+        PostFXSettings postFXSettings
     ) {
+        this.postFXSettings = postFXSettings;
         this.shadowSettings = shadowSettings;
         this.useDynamicBatching = useDynamicBatching;
         this.useGPUInstancing = useGPUInstancing;
