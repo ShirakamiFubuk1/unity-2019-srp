@@ -12,12 +12,14 @@ public partial class CustomRenderPipeline : RenderPipeline
     
     PostFXSettings postFXSettings;
     
+    bool allowHDR;
+    
     protected override void Render(ScriptableRenderContext context, Camera[] cameras)
     {
         foreach (Camera camera in cameras)
         {
             renderer.Render(
-                context, camera,
+                context, camera, allowHDR,
                 useDynamicBatching, useGPUInstancing, useLightsPerObject,
                 shadowSettings, postFXSettings
                 );
@@ -30,10 +32,11 @@ public partial class CustomRenderPipeline : RenderPipeline
     // }
     
     public CustomRenderPipeline (
-        bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
+        bool allowHDR, bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
         bool useLightsPerObject, ShadowSettings shadowSettings,
         PostFXSettings postFXSettings
     ) {
+        this.allowHDR = allowHDR;
         this.postFXSettings = postFXSettings;
         this.shadowSettings = shadowSettings;
         this.useDynamicBatching = useDynamicBatching;

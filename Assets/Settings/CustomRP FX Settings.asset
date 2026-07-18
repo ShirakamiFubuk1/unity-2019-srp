@@ -13,3 +13,15 @@ MonoBehaviour:
   m_Name: CustomRP FX Settings
   m_EditorClassIdentifier: 
   shader: {fileID: 4800000, guid: 08f92f2b724498c4cbe970a9a4e92784, type: 3}
+  bloom:
+    maxIterations: 16
+    downscaleLimit: 1
+    bicubicUpsampling: 0
+    threshold: 1
+    thresholdKnee: 0.5
+    intensity: 0.2
+    fadeFireflies: 1
+    mode: 0
+    scatter: 0.7
+  toneMapping:
+    mode: 2
