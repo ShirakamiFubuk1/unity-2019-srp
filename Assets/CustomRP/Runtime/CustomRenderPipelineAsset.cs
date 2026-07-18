@@ -12,11 +12,17 @@ public class CustomRenderPipelineAsset : RenderPipelineAsset
         useSRPBatcher = true,
         useLightsPerObject = true;
     
-    protected override RenderPipeline CreatePipeline () 
+    [SerializeField]
+    PostFXSettings postFXSettings = default;
+    
+    [SerializeField]
+    bool allowHDR = true;
+    
+    protected override RenderPipeline CreatePipeline() 
     {
         return new CustomRenderPipeline(
-            useDynamicBatching, useGPUInstancing, useSRPBatcher,
-            useLightsPerObject, shadows
+            allowHDR, useDynamicBatching, useGPUInstancing, useSRPBatcher,
+            useLightsPerObject, shadows, postFXSettings
         );
     }
     
