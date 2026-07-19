@@ -18,6 +18,7 @@ MonoBehaviour:
   useLightsPerObject: 1
   postFXSettings: {fileID: 11400000, guid: 2e7ac8db36e67e04098cd2c1ccd20d9e, type: 2}
   allowHDR: 1
+  colorLUTResolution: 32
   shadows:
     maxDistance: 15
     distanceFade: 0.1
