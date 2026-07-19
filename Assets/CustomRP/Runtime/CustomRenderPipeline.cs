@@ -14,6 +14,8 @@ public partial class CustomRenderPipeline : RenderPipeline
     
     bool allowHDR;
     
+    int colorLUTResolution;
+    
     protected override void Render(ScriptableRenderContext context, Camera[] cameras)
     {
         foreach (Camera camera in cameras)
@@ -21,7 +23,7 @@ public partial class CustomRenderPipeline : RenderPipeline
             renderer.Render(
                 context, camera, allowHDR,
                 useDynamicBatching, useGPUInstancing, useLightsPerObject,
-                shadowSettings, postFXSettings
+                shadowSettings, postFXSettings, colorLUTResolution
                 );
         }
     }
@@ -34,8 +36,9 @@ public partial class CustomRenderPipeline : RenderPipeline
     public CustomRenderPipeline (
         bool allowHDR, bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
         bool useLightsPerObject, ShadowSettings shadowSettings,
-        PostFXSettings postFXSettings
+        PostFXSettings postFXSettings, int colorLUTResolution
     ) {
+        this.colorLUTResolution = colorLUTResolution;
         this.allowHDR = allowHDR;
         this.postFXSettings = postFXSettings;
         this.shadowSettings = shadowSettings;
