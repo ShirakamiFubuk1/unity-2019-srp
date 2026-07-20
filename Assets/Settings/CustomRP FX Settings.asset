@@ -26,7 +26,7 @@ MonoBehaviour:
   toneMapping:
     mode: 1
   colorAdjustments:
-    postExposure: -2
+    postExposure: 0
     contrast: 0
     colorFilter: {r: 1, g: 1, b: 1, a: 1}
     hueShift: 0

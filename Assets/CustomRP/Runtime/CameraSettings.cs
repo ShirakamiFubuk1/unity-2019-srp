@@ -9,6 +9,8 @@ public class CameraSettings
     public bool maskLights = false;
     
     public bool overridePostFX = false;
+
+    public bool copyColor = true, copyDepth = true;
     
     [RenderingLayerMaskField]
     public int renderingLayerMask = -1;
