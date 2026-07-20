@@ -60,6 +60,17 @@ float GetOcclusion(InputConfig c)
 	return 0.0;
 }
 
+float GetMetallic (InputConfig c)
+{
+	return 0.0;
+}
+
+float GetSmoothness (InputConfig c)
+{
+	return 0.0;
+}
+
+
 float GetFinalAlpha(float alpha)
 {
 	return INPUT_PROP(_ZWrite) ? 1.0 : alpha;
