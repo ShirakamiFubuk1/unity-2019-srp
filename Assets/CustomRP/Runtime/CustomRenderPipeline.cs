@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 public partial class CustomRenderPipeline : RenderPipeline
 {
-    CameraRenderer renderer = new CameraRenderer();
+    CameraRenderer renderer;
     
     bool useDynamicBatching, useGPUInstancing, useLightsPerObject;
     
@@ -12,7 +12,7 @@ public partial class CustomRenderPipeline : RenderPipeline
     
     PostFXSettings postFXSettings;
     
-    bool allowHDR;
+    CameraBufferSettings cameraBufferSettings;
     
     int colorLUTResolution;
     
@@ -21,7 +21,7 @@ public partial class CustomRenderPipeline : RenderPipeline
         foreach (Camera camera in cameras)
         {
             renderer.Render(
-                context, camera, allowHDR,
+                context, camera, cameraBufferSettings,
                 useDynamicBatching, useGPUInstancing, useLightsPerObject,
                 shadowSettings, postFXSettings, colorLUTResolution
                 );
@@ -34,12 +34,13 @@ public partial class CustomRenderPipeline : RenderPipeline
     // }
     
     public CustomRenderPipeline (
-        bool allowHDR, bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
+        CameraBufferSettings cameraBufferSettings,
+        bool useDynamicBatching, bool useGPUInstancing, bool useSRPBatcher,
         bool useLightsPerObject, ShadowSettings shadowSettings,
-        PostFXSettings postFXSettings, int colorLUTResolution
+        PostFXSettings postFXSettings, int colorLUTResolution, Shader cameraRendererShader
     ) {
         this.colorLUTResolution = colorLUTResolution;
-        this.allowHDR = allowHDR;
+        this.cameraBufferSettings = cameraBufferSettings;
         this.postFXSettings = postFXSettings;
         this.shadowSettings = shadowSettings;
         this.useDynamicBatching = useDynamicBatching;
@@ -48,5 +49,13 @@ public partial class CustomRenderPipeline : RenderPipeline
         GraphicsSettings.useScriptableRenderPipelineBatching = useSRPBatcher;
         GraphicsSettings.lightsUseLinearIntensity = true;
         InitializeForEditor();
+        renderer = new CameraRenderer(cameraRendererShader);
+    }
+    
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        DisposeForEditor();
+        renderer.Dispose();
     }
 }

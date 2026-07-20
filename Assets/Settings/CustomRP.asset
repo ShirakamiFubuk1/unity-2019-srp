@@ -17,8 +17,15 @@ MonoBehaviour:
   useSRPBatcher: 1
   useLightsPerObject: 1
   postFXSettings: {fileID: 11400000, guid: 2e7ac8db36e67e04098cd2c1ccd20d9e, type: 2}
-  allowHDR: 1
+  cameraBuffer:
+    allowHDR: 1
+    copyColor: 1
+    copyColorReflection: 0
+    copyDepth: 1
+    copyDepthReflection: 0
   colorLUTResolution: 32
+  cameraRendererShader: {fileID: 4800000, guid: 2760d9b30c6a6df40beaa72fb72b82dd,
+    type: 3}
   shadows:
     maxDistance: 15
     distanceFade: 0.1
