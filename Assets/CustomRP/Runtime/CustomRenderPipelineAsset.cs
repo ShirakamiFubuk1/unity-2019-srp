@@ -16,8 +16,10 @@ public partial class CustomRenderPipelineAsset : RenderPipelineAsset
     PostFXSettings postFXSettings = default;
     
     [SerializeField]
-    CameraBufferSettings cameraBuffer = new CameraBufferSettings {
-        allowHDR = true
+    CameraBufferSettings cameraBuffer = new CameraBufferSettings
+    {
+        allowHDR = true,
+        renderScale = 1f
     };
     
     public enum ColorLUTResolution { _16 = 16, _32 = 32, _64 = 64 }
