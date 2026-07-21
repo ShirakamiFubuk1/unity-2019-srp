@@ -147,6 +147,19 @@
 
 		Pass
 		{
+			Name "Final Rescale"
+
+			Blend [_FinalSrcBlend] [_FinalDstBlend]
+			
+			HLSLPROGRAM
+				#pragma target 3.5
+				#pragma vertex DefaultPassVertex
+				#pragma fragment FinalPassFragmentRescale
+			ENDHLSL
+		}
+
+		Pass
+		{
 			Name "Copy"
 			
 			HLSLPROGRAM

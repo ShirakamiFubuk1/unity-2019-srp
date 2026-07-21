@@ -12,6 +12,7 @@ float4 _PostFXSource_TexelSize;
 
 bool _BloomBicubicUpsampling;
 bool _ColorGradingLUTInLogC;
+bool _CopyBicubic;
 
 float _BloomIntensity;
 float4 _ColorAdjustments;
@@ -338,6 +339,18 @@ float4 FinalPassFragment(Varyings input) : SV_TARGET
 	float4 color = GetSource(input.screenUV);
 	color.rgb = ApplyColorGradingLUT(color.rgb);
 	return color;
+}
+
+float4 FinalPassFragmentRescale(Varyings input) : SV_TARGET
+{
+	if (_CopyBicubic)
+	{
+		return GetSourceBicubic(input.screenUV);
+	}
+	else
+	{
+		return GetSource(input.screenUV);
+	}
 }
 
 #endif
