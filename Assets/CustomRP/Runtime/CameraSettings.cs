@@ -42,4 +42,8 @@ public class CameraSettings
             renderScaleMode == RenderScaleMode.Override ? renderScale :
             scale * renderScale;
     }
+    
+    public bool allowFXAA = false;
+    
+    public bool keepAlpha = false;
 }

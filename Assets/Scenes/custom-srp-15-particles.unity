@@ -9062,6 +9062,8 @@ MonoBehaviour:
   settings:
     postFXSettings: {fileID: 0}
     maskLights: 0
+    renderScaleMode: 0
+    renderScale: 1
     overridePostFX: 0
     copyColor: 1
     copyDepth: 1
@@ -9069,6 +9071,8 @@ MonoBehaviour:
     finalBlendMode:
       source: 1
       destination: 0
+    allowFXAA: 1
+    keepAlpha: 0
 --- !u!1 &977074005
 GameObject:
   m_ObjectHideFlags: 0
