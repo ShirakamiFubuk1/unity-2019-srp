@@ -36,11 +36,23 @@ struct GI
 
 float4 SampleBakedShadows(float2 lightMapUV, Surface surfaceWS)
 {
-    #if defined(LIGHTMAP_ON)
+#if defined(LIGHTMAP_ON)
     return SAMPLE_TEXTURE2D(unity_ShadowMask, samplerunity_ShadowMask, lightMapUV);
-    #else
-    return unity_ProbesOcclusion;
-    #endif
+#else
+    if (unity_ProbeVolumeParams.x)
+    {
+        return SampleProbeOcclusion(
+            TEXTURE3D_ARGS(unity_ProbeVolumeSH, samplerunity_ProbeVolumeSH),
+            surfaceWS.position, unity_ProbeVolumeWorldToObject,
+            unity_ProbeVolumeParams.y, unity_ProbeVolumeParams.z,
+            unity_ProbeVolumeMin.xyz, unity_ProbeVolumeSizeInv.xyz
+        );
+    }
+    else
+    {
+        return unity_ProbesOcclusion;
+    }
+#endif
 }
 
 float3 SampleLightMap (float2 lightMapUV)
