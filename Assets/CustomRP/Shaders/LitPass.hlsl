@@ -27,7 +27,9 @@ struct Varyings
     float4 tangentWS : VAR_TANGENT;
 #endif
     float2 baseUV : VAR_BASE_UV;
+#if defined(_DETAIL_MAP)
     float2 detailUV : VAR_DETAIL_UV;
+#endif
     GI_VARYINGS_DATA
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
