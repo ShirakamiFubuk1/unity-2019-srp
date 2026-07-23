@@ -201,7 +201,7 @@ public partial class PostFXStack
 		RenderTextureFormat format = useHDR ?
 			RenderTextureFormat.DefaultHDR : RenderTextureFormat.Default;
         buffer.GetTemporaryRT(
-            bloomPrefilterId, bufferSize.x, bufferSize.y, 0,
+            bloomPrefilterId, width, height, 0,
             FilterMode.Bilinear, format
         );
         Draw(
